@@ -9,7 +9,7 @@ class PrinterDetailModel {
   final bool color;
   final String status;
   final String message;
-  final TonerModel toners;
+  final TonerModel? toners;
 
   PrinterDetailModel({
     required this.id,
@@ -33,7 +33,9 @@ class PrinterDetailModel {
       color: json['color'],
       status: json['status'],
       message: json['message'],
-      toners: TonerModel.fromJson(json['toners']),
+      toners: json['toners'] != null
+          ? TonerModel.fromJson(json['toners'])
+          : null,
     );
   }
 }
